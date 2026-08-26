@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+:root {
+  --background: #080a0c;
+  --foreground: #ededed;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ======================================================
+   GLOBAL CINEMATIC BACKGROUND
+
+   Near-black charcoal dengan bias biru dan teal yang
+   bergerak sangat pelan. Tetap profesional, tetapi tidak
+   terasa seperti bidang hitam datar.
+====================================================== */
+
+.site-shell {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background:
+    radial-gradient(
+      circle at 12% 8%,
+      rgba(42, 75, 78, 0.28),
+      transparent 34rem
+    ),
+    radial-gradient(
+      circle at 88% 18%,
+      rgba(33, 51, 72, 0.3),
+      transparent 38rem
+    ),
+    linear-gradient(135deg, #080a0c 0%, #0b1012 48%, #080a0d 100%);
+  background-size: 145% 145%, 160% 160%, 100% 100%;
+  animation: cinematic-drift 24s ease-in-out infinite alternate;
+}
+
+/* Anchor section tetap terlihat di bawah navbar sticky. */
+
+#portfolio {
+  scroll-margin-top: 5.5rem;
+}
+
+.site-shell::before {
+  position: absolute;
+  z-index: -1;
+  inset: -18%;
+  pointer-events: none;
+  content: "";
+  background:
+    radial-gradient(
+      ellipse at 48% 42%,
+      rgba(73, 112, 105, 0.12),
+      transparent 42%
+    ),
+    radial-gradient(
+      ellipse at 76% 78%,
+      rgba(45, 69, 95, 0.1),
+      transparent 38%
+    );
+  filter: blur(24px);
+  animation: cinematic-glow 30s ease-in-out infinite alternate;
+}
+
+@keyframes cinematic-drift {
+  0% {
+    background-position: 0% 0%, 100% 0%, 50% 50%;
+  }
+
+  100% {
+    background-position: 16% 10%, 84% 24%, 50% 50%;
+  }
+}
+
+@keyframes cinematic-glow {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(0.98);
+    opacity: 0.65;
+  }
+
+  100% {
+    transform: translate3d(2%, 2%, 0) scale(1.04);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-shell,
+  .site-shell::before {
+    animation: none;
+  }
+}
+
+/* ======================================================
+   CUSTOM CURSOR
+
+   Hanya berlaku pada desktop / mouse.
+
+   Touch device tetap memakai sistem normal.
+====================================================== */
+
+@media (hover: hover) and (pointer: fine) {
+  html,
+  body,
+  a,
+  button {
+    cursor: none;
+  }
+}
+
+
+/* ======================================================
+   ACCESSIBILITY
+
+   Jika pengguna memilih Reduce Motion,
+   smooth scrolling dan animasi CSS tertentu
+   dibuat lebih sederhana.
+====================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
