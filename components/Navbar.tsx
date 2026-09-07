@@ -19,6 +19,7 @@ import {
 
 import {
   useEffect,
+  useRef,
   useState,
 } from "react";
 
@@ -41,6 +42,9 @@ export default function Navbar() {
     setMenuOpen,
   ] = useState(false);
 
+  const menuButtonRef =
+    useRef<HTMLButtonElement>(null);
+
 
   // ====================================================
   // LOCK SCROLL SAAT MOBILE MENU DIBUKA
@@ -53,6 +57,30 @@ export default function Navbar() {
     return () => {
       document.body.style.overflow =
         "";
+    };
+  }, [menuOpen]);
+
+
+  // ====================================================
+  // TUTUP MOBILE MENU DENGAN TOMBOL ESCAPE
+  // ====================================================
+
+  useEffect(() => {
+    if (!menuOpen) {
+      return;
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    }
+
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
     };
   }, [menuOpen]);
 
@@ -178,6 +206,7 @@ export default function Navbar() {
 
         {/* MOBILE BUTTON */}
         <button
+          ref={menuButtonRef}
           type="button"
           onClick={() =>
             setMenuOpen(true)
@@ -190,6 +219,7 @@ export default function Navbar() {
             md:hidden
           "
           aria-label="Open navigation menu"
+          aria-controls="mobile-navigation"
           aria-expanded={
             menuOpen
           }
@@ -206,6 +236,10 @@ export default function Navbar() {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
+            id="mobile-navigation"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Navigation menu"
             initial={{
               y: "-100%",
             }}
@@ -251,6 +285,8 @@ export default function Navbar() {
                   )
                 }
                 className="text-xs uppercase tracking-[0.15em]"
+                aria-label="Close navigation menu"
+                autoFocus
               >
                 Close
               </button>

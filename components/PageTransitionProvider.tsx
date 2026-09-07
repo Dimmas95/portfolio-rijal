@@ -13,7 +13,11 @@ import {
 } from "react";
 
 import { usePathname, useRouter } from "next/navigation";
-import { motion } from "motion/react";
+import {
+  MotionConfig,
+  motion,
+  useReducedMotion,
+} from "motion/react";
 
 
 // ======================================================
@@ -207,6 +211,7 @@ export default function PageTransitionProvider({
 }) {
   const router = useRouter();
   const pathname = usePathname();
+  const reduceMotion = useReducedMotion();
 
 
   // ====================================================
@@ -257,6 +262,14 @@ export default function PageTransitionProvider({
     // #portfolio
     const targetPath =
       targetPathRaw || pathname;
+
+
+    // Pengguna yang memilih Reduce Motion tetap mendapat
+    // navigasi normal tanpa screen wipe.
+    if (reduceMotion) {
+      router.push(href);
+      return;
+    }
 
 
     // ==================================================
@@ -380,13 +393,14 @@ export default function PageTransitionProvider({
 
 
   return (
-    <PageTransitionContext.Provider
-      value={{
-        navigate,
-        transitioning:
-          phase !== "idle",
-      }}
-    >
+    <MotionConfig reducedMotion="user">
+      <PageTransitionContext.Provider
+        value={{
+          navigate,
+          transitioning:
+            phase !== "idle",
+        }}
+      >
       {/* ==================================================
           KONTEN PAGE
 
@@ -514,6 +528,7 @@ export default function PageTransitionProvider({
           bg-[#f2f2ed]
         "
       />
-    </PageTransitionContext.Provider>
+      </PageTransitionContext.Provider>
+    </MotionConfig>
   );
 }

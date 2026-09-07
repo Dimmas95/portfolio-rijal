@@ -40,7 +40,7 @@ export const projectDetailContent = {
   // ====================================================
 
   videoUnavailable:
-    "Video belum tersedia",
+    "Video not available yet",
 
 
   // ====================================================

@@ -262,6 +262,29 @@ export default function VisualPolish() {
     !reduceMotion;
 
 
+  // ====================================================
+  // NATIVE CURSOR FALLBACK
+  //
+  // Cursor bawaan browser baru disembunyikan setelah
+  // custom cursor benar-benar siap digunakan. Dengan ini,
+  // pointer tetap terlihat saat JavaScript belum aktif,
+  // pada touchscreen, atau ketika Reduce Motion dipilih.
+  // ====================================================
+
+  useEffect(() => {
+    document.documentElement.classList.toggle(
+      "custom-cursor-enabled",
+      showCustomCursor
+    );
+
+    return () => {
+      document.documentElement.classList.remove(
+        "custom-cursor-enabled"
+      );
+    };
+  }, [showCustomCursor]);
+
+
   return (
     <>
       {/* ==================================================

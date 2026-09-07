@@ -62,10 +62,14 @@ export const experienceContent = {
       description:
         "Mengembangkan berbagai karya visual melalui proses produksi, pengambilan gambar, dan editing dengan fokus pada ritme, emosi, dan penyampaian cerita.",
 
+      // TAG / LABEL DI BAWAH DESKRIPSI
+      // Tambahkan atau hapus teks di dalam array ini.
+      // Gunakan services: [] jika tidak ingin menampilkan tag.
       services: [
         "Video Editing",
         "Videography",
         "Post Production",
+        "turu",
       ],
     },
 
@@ -84,10 +88,12 @@ export const experienceContent = {
       description:
         "Mengolah footage menjadi konten visual yang terstruktur melalui pemilihan shot, pacing, audio, transisi, serta penyempurnaan visual.",
 
+      // TAG / LABEL DI BAWAH DESKRIPSI
       services: [
         "Editing",
         "Color",
         "Sound",
+        "turu",
       ],
     },
 
@@ -106,10 +112,12 @@ export const experienceContent = {
       description:
         "Membangun fondasi dalam produksi konten visual, eksplorasi kamera, komposisi, storytelling, dan berbagai pendekatan dalam editing.",
 
+      // TAG / LABEL DI BAWAH DESKRIPSI
       services: [
         "Content",
         "Camera",
         "Storytelling",
+        "turu",
       ],
     },
   ],

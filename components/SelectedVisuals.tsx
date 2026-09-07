@@ -27,7 +27,7 @@ import TransitionLink from "@/components/TransitionLink";
 
 import { homeContent } from "@/data/home";
 import { projects } from "@/data/projects";
-import {getProjectNumber} from "@/lib/projectNumber";
+import { getProjectNumber } from "@/lib/projectNumber";
 
 
 // ======================================================

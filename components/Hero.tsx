@@ -134,21 +134,27 @@ export default function Hero() {
         "
       >
         {/* DESKRIPSI */}
-        <p
-          className="
-            max-w-xl
-            text-sm
-            leading-relaxed
-            text-white/70
+        <div>
+          <p className="mb-3 text-xs uppercase tracking-[0.16em] text-white/45 md:text-sm">
+            {siteConfig.role}
+          </p>
 
-            md:text-[15px]
+          <p
+            className="
+              max-w-xl
+              text-sm
+              leading-relaxed
+              text-white/70
 
-            lg:max-w-2xl
-            lg:text-base
-          "
-        >
-          {homeContent.hero.description}
-        </p>
+              md:text-[15px]
+
+              lg:max-w-2xl
+              lg:text-base
+            "
+          >
+            {homeContent.hero.description}
+          </p>
+        </div>
 
 
         {/* TAHUN / LOKASI */}

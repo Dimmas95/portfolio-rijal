@@ -32,7 +32,7 @@ import type { Project } from "@/data/projects";
 
 import { projectDetailContent } from "@/data/project-detail";
 import { siteConfig } from "@/data/site";
-import {getProjectNumber} from "@/lib/projectNumber";
+import { getProjectNumber } from "@/lib/projectNumber";
 
 
 // ======================================================

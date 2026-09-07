@@ -347,7 +347,6 @@ export const projects: Project[] = [
 //
 // {
 //   slug: "project-05",
-//   number: "05",
 //   title: "Project Five",
 //   category: "Documentary",
 //   mediaType: "video",
