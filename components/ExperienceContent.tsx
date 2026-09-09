@@ -334,7 +334,10 @@ export default function ExperienceContent() {
 
           KONTEN:
           data/experience.ts
-          → philosophy
+          → collaborativeExperience.items[]
+
+          Nomor dibuat otomatis dari urutan array.
+          Periode dan tag berasal dari data setiap item.
       ================================================== */}
 
       <section
@@ -378,7 +381,7 @@ export default function ExperienceContent() {
             {experienceContent.collaborativeExperience.items.map(
               (item, index) => (
                 <motion.article
-                  key={`${item.number}-${item.title}`}
+                  key={`${item.title}-${index}`}
                   initial={{
                     opacity: 0,
                     y: 35,
@@ -402,16 +405,25 @@ export default function ExperienceContent() {
                     border-white/20
                     py-8
 
-                    sm:grid-cols-[45px_1fr]
+                    sm:grid-cols-[110px_1fr]
 
-                    md:grid-cols-[55px_0.8fr_1.2fr]
+                    md:grid-cols-[130px_0.8fr_1.2fr]
                     md:gap-8
                     md:py-10
                   "
                 >
-                  <span className="text-xs text-white/30">
-                    {item.number}
-                  </span>
+                  {/* NOMOR OTOMATIS + PERIODE */}
+                  <div className="flex items-center justify-between gap-6 sm:block">
+                    <span className="text-xs text-white/30">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+
+                    {item.period && (
+                      <p className="text-xs tracking-wide text-white/45 sm:mt-4 sm:leading-relaxed">
+                        {item.period}
+                      </p>
+                    )}
+                  </div>
 
                   <h3
                     className="
@@ -425,20 +437,42 @@ export default function ExperienceContent() {
                     {item.title}
                   </h3>
 
-                  <p
+                  <div
                     className="
-                      text-sm
-                      leading-relaxed
-                      text-white/55
-
                       sm:col-start-2
 
                       md:col-start-auto
-                      md:text-base
                     "
                   >
-                    {item.description}
-                  </p>
+                    <p className="text-sm leading-relaxed text-white/55 md:text-base">
+                      {item.description}
+                    </p>
+
+                    {item.services && item.services.length > 0 && (
+                      <div className="mt-6 flex flex-wrap gap-2">
+                        {item.services.map((service, serviceIndex) => (
+                          <span
+                            key={`${service}-${serviceIndex}`}
+                            className="
+                              rounded-full
+                              border
+                              border-white/20
+                              px-3
+                              py-1.5
+                              text-[11px]
+                              text-white/45
+
+                              sm:px-4
+                              sm:py-2
+                              sm:text-xs
+                            "
+                          >
+                            {service}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                 </motion.article>
               )
             )}

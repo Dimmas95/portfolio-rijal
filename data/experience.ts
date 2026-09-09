@@ -4,6 +4,13 @@
 // KONTEN - BOLEH DIEDIT
 // ======================================================
 
+export type CollaborativeExperienceItem = {
+  title: string;
+  description: string;
+  period?: string;
+  services?: string[];
+};
+
 export const experienceContent = {
 
     seo: {
@@ -120,11 +127,42 @@ export const experienceContent = {
         "turu",
       ],
     },
+
+    {
+      number: "04",
+
+      period:
+        "2020 — 2022",
+
+      role:
+        "TURUTOGRAPHER",
+
+      company:
+        "Independent",
+
+      description:
+        "Membangun fondasi dalam produksi konten visual, eksplorasi kamera, komposisi, storytelling, dan berbagai pendekatan dalam editing.",
+
+      // TAG / LABEL DI BAWAH DESKRIPSI
+      services: [
+        "Content",
+        "Camera",
+        "Storytelling",
+        "turu",
+      ],
+    },
   ],
 
 
   // ====================================================
   // COLLABORATIVE EXPERIENCE / PENGALAMAN ORGANISASI
+  //
+  // Setiap object di dalam items adalah satu pengalaman.
+  // - Tambah/hapus object untuk mengatur pengalaman.
+  // - period boleh diubah atau dihapus.
+  // - services boleh ditambah, dikurangi, atau dihapus.
+  //
+  // Nomor tampil dihitung otomatis dari urutan array.
   // ====================================================
 
   collaborativeExperience: {
@@ -133,35 +171,70 @@ export const experienceContent = {
 
     items: [
       {
-        number: "01",
+        period:
+          "2023 — 2024",
 
         title:
           "Creative Teamwork",
 
         description:
           "Dummy text untuk pengalaman bekerja bersama tim kreatif dalam menyusun konsep, membagi peran, dan menjaga arah visual tetap konsisten.",
+
+        services: [
+          "Team Collaboration",
+          "Creative Direction",
+        ],
       },
 
       {
-        number: "02",
+        period:
+          "2022 — 2023",
 
         title:
           "Project Coordination",
 
         description:
           "Dummy text untuk pengalaman mengatur alur komunikasi, kebutuhan produksi, dan proses revisi agar pekerjaan berjalan terarah dari awal hingga akhir.",
+
+        services: [
+          "Coordination",
+          "Production",
+        ],
       },
 
       {
-        number: "03",
+        period:
+          "2021 — 2022",
 
         title:
           "Visual Contribution",
 
         description:
           "Dummy text untuk pengalaman memberikan kontribusi visual melalui editing, dokumentasi, dan eksplorasi ide dalam sebuah organisasi atau komunitas.",
+
+        services: [
+          "Video Editing",
+          "Documentation",
+        ],
       },
-    ],
+
+      {
+        period:
+          "2020 — 2021",
+
+        title:
+          "Content Production",
+
+        description:
+          "Dummy text untuk pengalaman berkontribusi dalam perencanaan, pengambilan gambar, dan penyelesaian konten visual bersama sebuah tim.",
+
+        services: [
+          "Content Production",
+          "Camera",
+          "Post Production",
+        ],
+      },
+    ] as CollaborativeExperienceItem[],
   },
 
 
