@@ -49,7 +49,7 @@ export const projectsPageContent = {
   introLabel: "Portfolio",
 
   intro:
-    "Kumpulan karya yang dibangun melalui proses pengambilan gambar, editing, ritme, dan pendekatan visual yang berbeda pada setiap project.",
+    "A body of work developed through distinct processes of filming, editing, pacing, and visual approaches for each project.",
 
 
   // ====================================================

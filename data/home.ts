@@ -18,7 +18,7 @@ export const homeContent = {
 
     // Deskripsi singkat di bawah Hero
     description:
-      "Rijal Fatkhuroziq membangun ritme, emosi, dan cerita visual melalui proses editing serta produksi video yang terarah.",
+      "Creative Media Specialist",
   },
 
   selectedVisuals: {

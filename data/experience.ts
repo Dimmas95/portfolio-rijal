@@ -40,10 +40,10 @@ export const experienceContent = {
   // ====================================================
 
   introLabel:
-    "Career & Practice",
+    "WORK EXPERIENCE",
 
   intro:
-    "Pengalaman yang tumbuh melalui proses, eksplorasi visual, dan perhatian terhadap detail di setiap tahap produksi.",
+    "",
 
 
   // ====================================================
@@ -58,25 +58,23 @@ export const experienceContent = {
       number: "01",
 
       period:
-        "2024 — NOW",
+        "November 2022 — January 2023",
 
       role:
-        "Editor / Videographer",
+        "PT Yogyakarta Tugu Televisi (Jogja TV)",
 
       company:
-        "Freelance",
+        "",
 
       description:
-        "Mengembangkan berbagai karya visual melalui proses produksi, pengambilan gambar, dan editing dengan fokus pada ritme, emosi, dan penyampaian cerita.",
+        "Being cameramen in the studio and outside the studio, both live and tapping.",
 
       // TAG / LABEL DI BAWAH DESKRIPSI
       // Tambahkan atau hapus teks di dalam array ini.
       // Gunakan services: [] jika tidak ingin menampilkan tag.
       services: [
-        "Video Editing",
-        "Videography",
-        "Post Production",
-        "turu",
+        "Cameramen",
+        
       ],
     },
 
@@ -84,23 +82,22 @@ export const experienceContent = {
       number: "02",
 
       period:
-        "2022 — 2024",
+        "Desember 2023 — Maret 2024",
 
       role:
-        "Video Editor",
+        "Video Trip Jogja",
 
       company:
-        "Creative Projects",
+        "",
 
       description:
-        "Mengolah footage menjadi konten visual yang terstruktur melalui pemilihan shot, pacing, audio, transisi, serta penyempurnaan visual.",
+        "Become a videographer and become a editor.",
 
       // TAG / LABEL DI BAWAH DESKRIPSI
       services: [
-        "Editing",
-        "Color",
-        "Sound",
-        "turu",
+        "Videographer",
+        "Editor",
+        
       ],
     },
 
@@ -108,23 +105,23 @@ export const experienceContent = {
       number: "03",
 
       period:
-        "2020 — 2022",
+        "Mei 2024 — Februari 2025",
 
       role:
-        "Visual Creator",
+        "Panwaslu Kecamatan Jumo",
 
       company:
-        "Independent",
+        "",
 
       description:
-        "Membangun fondasi dalam produksi konten visual, eksplorasi kamera, komposisi, storytelling, dan berbagai pendekatan dalam editing.",
+        "Human resources, Data and Information Division.",
 
       // TAG / LABEL DI BAWAH DESKRIPSI
       services: [
-        "Content",
-        "Camera",
-        "Storytelling",
-        "turu",
+        "Managing Social Media (Instagram&Facebook)",
+        "Content Design & Production",
+        "Content Strategy & Copywriting",
+        "Documenting Every Event",
       ],
     },
 
@@ -132,23 +129,23 @@ export const experienceContent = {
       number: "04",
 
       period:
-        "2020 — 2022",
+        "Oktober 2021 — Now",
 
       role:
-        "TURUTOGRAPHER",
+        "Freelance",
 
       company:
-        "Independent",
+        "",
 
       description:
-        "Membangun fondasi dalam produksi konten visual, eksplorasi kamera, komposisi, storytelling, dan berbagai pendekatan dalam editing.",
+        "",
 
       // TAG / LABEL DI BAWAH DESKRIPSI
       services: [
-        "Content",
-        "Camera",
-        "Storytelling",
-        "turu",
+        "Videographer",
+        "Photograper",
+        "Pilot Drone",
+        "Editor",
       ],
     },
   ],
@@ -167,54 +164,58 @@ export const experienceContent = {
 
   collaborativeExperience: {
     label:
-      "Collaborative Experience",
+      "Organizational Experience",
 
     items: [
       {
         period:
-          "2023 — 2024",
+          "Maret 2021 — Desember 2022",
 
         title:
-          "Creative Teamwork",
+          "KPM Temanggung-Yogyakarta",
 
         description:
-          "Dummy text untuk pengalaman bekerja bersama tim kreatif dalam menyusun konsep, membagi peran, dan menjaga arah visual tetap konsisten.",
+          "Become a Videographer, Photograper, and Editor.",
 
         services: [
-          "Team Collaboration",
-          "Creative Direction",
+          "Managing Social Media (Instagram)",
+          "Content Design and Production",
+          "Content Strategy and Copywriting",
+          "Documenting Every Event",
         ],
       },
 
       {
         period:
-          "2022 — 2023",
+          "Maret 2022 — April 2023",
 
         title:
-          "Project Coordination",
+          "Sambirejo 1/Generus Baiturroyan",
 
         description:
-          "Dummy text untuk pengalaman mengatur alur komunikasi, kebutuhan produksi, dan proses revisi agar pekerjaan berjalan terarah dari awal hingga akhir.",
+          "Documenting every event, both videos and photos, and editing them.",
 
         services: [
-          "Coordination",
-          "Production",
+          "Videographer",
+          "Photograper",
+          "Editor",
         ],
       },
 
       {
         period:
-          "2021 — 2022",
+          "Juli 2025 — Now",
 
         title:
-          "Visual Contribution",
+          "AKSARA",
 
         description:
-          "Dummy text untuk pengalaman memberikan kontribusi visual melalui editing, dokumentasi, dan eksplorasi ide dalam sebuah organisasi atau komunitas.",
+          "Documenting every event, both videos and photos, and editing them.",
 
         services: [
-          "Video Editing",
-          "Documentation",
+          "Videographer",
+          "Pilot Drone",
+          "Editor",
         ],
       },
 
@@ -223,15 +224,15 @@ export const experienceContent = {
           "2020 — 2021",
 
         title:
-          "Content Production",
+          "LINES DPD Kabupaten Temanggung",
 
         description:
-          "Dummy text untuk pengalaman berkontribusi dalam perencanaan, pengambilan gambar, dan penyelesaian konten visual bersama sebuah tim.",
+          "Documenting every event, both videos and photos, and editing them.",
 
         services: [
-          "Content Production",
-          "Camera",
-          "Post Production",
+          "Videographer",
+          "Pilot Drone",
+          "Editor",
         ],
       },
     ] as CollaborativeExperienceItem[],

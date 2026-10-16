@@ -42,10 +42,10 @@ seo: {
     "Get In Touch",
 
   introMain:
-    "Punya project, ide, atau ingin berkolaborasi?",
+    "Have a project or idea, or want to collaborate?",
 
   introSecondary:
-    "Mari membangun sesuatu yang menarik secara visual.",
+    "Let's build something visually appealing.",
 
 
   // ====================================================
@@ -62,10 +62,10 @@ seo: {
         "Email",
 
       value:
-        "email@example.com",
+        "gatesrijal@gmail.com",
 
       href:
-        "mailto:email@example.com",
+        "mailto:gatesrijal@gmail.com",
     },
 
     {
@@ -75,7 +75,7 @@ seo: {
         "Instagram",
 
       value:
-        "@username",
+        "@jaalllllll_",
 
       href:
         "https://instagram.com/",
@@ -88,10 +88,10 @@ seo: {
         "WhatsApp",
 
       value:
-        "+62 xxx xxxx xxxx",
+        "+62 823 2732 2393",
 
       href:
-        "https://wa.me/62",
+        "https://wa.me/6282327322393",
     },
   ],
 

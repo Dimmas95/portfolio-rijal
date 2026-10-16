@@ -69,7 +69,7 @@ export const aboutContent = {
         title: "Video Editing",
 
         description:
-          "Membangun ritme, struktur, dan emosi agar sebuah cerita terasa natural dan memiliki arah.",
+          "Building rhythm, structure, and emotion so that a story feels natural and has direction.",
       },
 
       {
@@ -78,7 +78,7 @@ export const aboutContent = {
         title: "Videography",
 
         description:
-          "Merekam visual dengan mempertimbangkan komposisi, gerakan, cahaya, dan kebutuhan proses editing.",
+          "Capturing visuals while considering composition, movement, lighting, and editing requirements.",
       },
 
       {
@@ -87,7 +87,7 @@ export const aboutContent = {
         title: "Visual Storytelling",
 
         description:
-          "Menghubungkan konsep, footage, musik, suara, dan pacing menjadi satu pengalaman visual.",
+          "Connecting concepts, footage, music, sound, and pacing into a single visual experience.",
       },
     ],
   },
@@ -109,7 +109,7 @@ export const aboutContent = {
         icon: "/icons/tools/adobe-premiere-pro.svg",
 
         description:
-          "Editing video, menyusun ritme, dan membangun alur cerita dari footage hingga final frame.",
+          "",
       },
 
       {
@@ -120,7 +120,7 @@ export const aboutContent = {
         icon: "/icons/tools/capcut.png",
 
         description:
-          "Editing cepat untuk konten digital, short-form video, dan visual yang mengikuti ritme platform.",
+          "",
       },
 
       {
@@ -131,7 +131,7 @@ export const aboutContent = {
         icon: "/icons/tools/adobe-lightroom.svg",
 
         description:
-          "Mengolah warna dan mood visual agar setiap frame memiliki karakter yang konsisten.",
+          "",
       },
 
       {
@@ -142,7 +142,7 @@ export const aboutContent = {
         icon: "/icons/tools/canva.svg",
 
         description:
-          "Membuat visual pendukung, layout, dan materi komunikasi yang rapi untuk kebutuhan konten.",
+          "",
       },
     ],
   },
