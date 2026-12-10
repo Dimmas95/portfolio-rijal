@@ -41,7 +41,7 @@ const cloudinaryCloudName = "pmmcquvo";
 export const projects: Project[] = [
   {
     slug: "project-01",
-    title: "WSB",
+    title: "Pereng Ndue Gawe",
     category: "Video",
     mediaType: "video",
     featuredOnHome: true,
