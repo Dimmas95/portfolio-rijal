@@ -43,9 +43,9 @@ Seri foto Wisuda berisi empat gambar Cloudinary (`WISUDA1` sampai `WISUDA4`) yan
 
 Judul empat video saat ini disusun dari nama aset Cloudinary. Tahun, peran, dan deskripsi yang belum dikonfirmasi sengaja belum diisi dan tidak ditampilkan. Lengkapi di `data/projects.ts` ketika informasinya tersedia.
 
-## Persiapan Cloudflare Pages
+## Cloudflare Pages
 
-Build memakai static export Next.js. Pengaturan Pages yang direncanakan:
+Website aktif di https://rjlftkhrzq.pages.dev/. Build memakai static export Next.js. Proyek Pages terhubung ke repository GitHub `Dimmas95/portfolio-rijal` dengan pengaturan:
 
 | Pengaturan | Nilai |
 | --- | --- |
@@ -57,4 +57,4 @@ Build memakai static export Next.js. Pengaturan Pages yang direncanakan:
 
 `NEXT_PUBLIC_SITE_URL` harus tersedia **saat build** agar canonical URL, Open Graph, robots, dan sitemap tidak menunjuk ke localhost. Jika nanti memakai domain `.com`, ubah variabel ini ke domain tersebut dan deploy ulang. `public/_headers` memberi tipe PNG yang benar pada gambar metadata hasil static export.
 
-Konfigurasi lokal sudah diuji lewat `npm run preview`. Cloudflare Pages belum dibuat; alamat `rjlftkhrzq.pages.dev` belum aktif sampai proyek dibuat di akun Cloudflare dan hasil build dipublikasikan.
+Konfigurasi lokal sudah diuji lewat `npm run preview`. Deploy produksi pertama dibuat dari folder `out/` pada branch `main` (commit `431b1e3`).
