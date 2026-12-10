@@ -31,9 +31,10 @@
 // Jadi file ini tidak perlu diubah saat pindah domain.
 // ======================================================
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  "http://localhost:3000";
+const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
+  "http://localhost:3000"
+).replace(/\/+$/, "");
 
 
 // ======================================================
@@ -49,16 +50,16 @@ export const siteConfig = {
   //Initial / logo teks
     initial: "RF",
 
-  // Profesi utama
-  role: "Editor & Videographer",
+  // Bidang utama yang ditampilkan
+  role: "Visual Content & Social Media",
 
   // Nama lengkap website
   title:
-    "Rijal Fatkhuroziq — Editor & Videographer",
+    "Rijal Fatkhuroziq — Visual Content & Social Media",
 
   // Deskripsi untuk Google dan social media
   description:
-    "Portfolio Rijal Fatkhuroziq, editor dan videographer yang berfokus pada visual storytelling, video editing, dan produksi video.",
+    "Portfolio Rijal Fatkhuroziq untuk editing, fotografi, video, dan konten media sosial.",
 
   // Lokasi
   location: "Indonesia",
@@ -79,9 +80,15 @@ export const siteConfig = {
     "Rijal Fatkhuroziq",
     "Video Editor",
     "Videographer",
+    "Photographer",
+    "Photography",
     "Video Editing",
     "Visual Storytelling",
+    "Social Media Content",
+    "Social Media Specialist",
+    "Content Production",
     "Portfolio Videographer",
+    "Portfolio Photographer",
     "Portfolio Video Editor",
     "Indonesia",
   ],

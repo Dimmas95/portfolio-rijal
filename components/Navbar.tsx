@@ -45,6 +45,9 @@ export default function Navbar() {
   const menuButtonRef =
     useRef<HTMLButtonElement>(null);
 
+  const menuDialogRef =
+    useRef<HTMLDivElement>(null);
+
 
   // ====================================================
   // LOCK SCROLL SAAT MOBILE MENU DIBUKA
@@ -74,6 +77,28 @@ export default function Navbar() {
       if (event.key === "Escape") {
         setMenuOpen(false);
         menuButtonRef.current?.focus();
+        return;
+      }
+
+      if (event.key === "Tab") {
+        const focusable = menuDialogRef.current?.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+
+        if (!focusable?.length) {
+          return;
+        }
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     }
 
@@ -83,10 +108,6 @@ export default function Navbar() {
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [menuOpen]);
-
-
-  // Tutup menu jika pindah halaman
-  
 
 
   // ====================================================
@@ -236,6 +257,7 @@ export default function Navbar() {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
+            ref={menuDialogRef}
             id="mobile-navigation"
             role="dialog"
             aria-modal="true"
@@ -279,11 +301,10 @@ export default function Navbar() {
 
               <button
                 type="button"
-                onClick={() =>
-                  setMenuOpen(
-                    false
-                  )
-                }
+                onClick={() => {
+                  setMenuOpen(false);
+                  menuButtonRef.current?.focus();
+                }}
                 className="text-xs uppercase tracking-[0.15em]"
                 aria-label="Close navigation menu"
                 autoFocus
@@ -340,6 +361,7 @@ export default function Navbar() {
                         href={
                           item.href
                         }
+                        aria-current={active ? "page" : undefined}
                         onClick={() =>
                           setMenuOpen(
                             false
@@ -362,7 +384,7 @@ export default function Navbar() {
                             ${
                               active
                                 ? "text-black"
-                                : "text-black/35"
+                                : "text-black/60"
                             }
                           `}
                         >
@@ -445,14 +467,14 @@ export default function Navbar() {
                   }
                 </p>
 
-                <p className="mt-1 text-xs text-black/45">
+                <p className="mt-1 text-xs text-black/60">
                   {
                     siteConfig.role
                   }
                 </p>
               </div>
 
-              <div className="text-right text-xs text-black/40">
+              <div className="text-right text-xs text-black/60">
                 <p>
                   {
                     siteConfig.location

@@ -135,7 +135,7 @@ export default function Hero() {
       >
         {/* DESKRIPSI */}
         <div>
-          <p className="mb-3 text-xs uppercase tracking-[0.16em] text-white/45 md:text-sm">
+          <p className="mb-3 text-xs uppercase tracking-[0.16em] text-white/55 md:text-sm">
             {siteConfig.role}
           </p>
 

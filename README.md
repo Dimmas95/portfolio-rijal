@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio Rijal Fatkhuroziq
 
-## Getting Started
+Website portfolio untuk editing, produksi foto dan video, serta konten media sosial. Dibangun dengan Next.js App Router, TypeScript, Tailwind CSS, dan Motion.
 
-First, run the development server:
+## Menjalankan secara lokal
 
-```bash
+```cmd
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka `http://localhost:3000`. Di PowerShell yang memblokir `npm.ps1`, gunakan `npm.cmd run dev`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Sebelum membagikan perubahan, jalankan:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```cmd
+npm run lint
+npm run build
+```
 
-## Learn More
+Untuk melihat hasil yang sama seperti Cloudflare Pages, jalankan `npm run preview` setelah build. Hasil statis berada di folder `out/`.
 
-To learn more about Next.js, take a look at the following resources:
+## Mengubah konten
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Ubah teks dan informasi pribadi di `data/`. Jangan menaruh salinan konten di komponen.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| File | Isi |
+| --- | --- |
+| `data/site.ts` | Nama, profesi, lokasi, dan metadata umum |
+| `data/home.ts` | Teks hero dan tautan di beranda |
+| `data/about.ts` | Bio, layanan, dan alat kerja |
+| `data/experience.ts` | Riwayat kerja dan organisasi |
+| `data/contact.ts` | Email, Instagram, WhatsApp, dan ketersediaan |
+| `data/projects.ts` | Daftar karya dan data detailnya |
 
-## Deploy on Vercel
+Komponen tampilan berada di `components/`, sedangkan route dan metadata berada di `app/`. Aturan kerja lengkap ada di `AGENTS.md`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Karya video dan foto
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Empat karya video saat ini memakai Cloudinary. Di `data/projects.ts`, setiap video menyimpan `cloudName` dan `publicId`; halaman detail membuat URL pemutar secara otomatis. Thumbnail kartu berasal dari frame video dan disimpan di `public/projects/`. Dukungan YouTube tetap tersedia untuk project berikutnya.
+
+Seri foto Wisuda berisi empat gambar Cloudinary (`WISUDA1` sampai `WISUDA4`) yang disimpan sebagai JPG teroptimasi di `public/projects/`. Kartu `/projects` memperlihatkan keempatnya, sedangkan halaman detail menampilkan galeri potret. Tahun pemotretan belum diketahui dan sengaja tidak ditampilkan. Beranda menampilkan paling banyak empat project dengan `featuredOnHome: true` (saat ini tiga video dan seri Wisuda); `/projects` menampilkan semua karya.
+
+Judul empat video saat ini disusun dari nama aset Cloudinary. Tahun, peran, dan deskripsi yang belum dikonfirmasi sengaja belum diisi dan tidak ditampilkan. Lengkapi di `data/projects.ts` ketika informasinya tersedia.
+
+## Persiapan Cloudflare Pages
+
+Build memakai static export Next.js. Pengaturan Pages yang direncanakan:
+
+| Pengaturan | Nilai |
+| --- | --- |
+| Nama proyek | `rjlftkhrzq` |
+| Branch produksi | `main` |
+| Build command | `npm run build` |
+| Build output directory | `out` |
+| Build environment variable | `NEXT_PUBLIC_SITE_URL=https://rjlftkhrzq.pages.dev` |
+
+`NEXT_PUBLIC_SITE_URL` harus tersedia **saat build** agar canonical URL, Open Graph, robots, dan sitemap tidak menunjuk ke localhost. Jika nanti memakai domain `.com`, ubah variabel ini ke domain tersebut dan deploy ulang. `public/_headers` memberi tipe PNG yang benar pada gambar metadata hasil static export.
+
+Konfigurasi lokal sudah diuji lewat `npm run preview`. Cloudflare Pages belum dibuat; alamat `rjlftkhrzq.pages.dev` belum aktif sampai proyek dibuat di akun Cloudflare dan hasil build dipublikasikan.

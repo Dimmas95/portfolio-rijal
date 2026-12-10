@@ -83,7 +83,7 @@ export default function ContactContent() {
             {contactContent.pageLabel}
           </span>
 
-          <span className="text-right text-xs text-white/40 sm:text-sm">
+          <span className="text-right text-xs text-white/55 sm:text-sm">
             {contactContent.sideLabel}
           </span>
         </motion.div>
@@ -92,6 +92,7 @@ export default function ContactContent() {
         {/* JUDUL 1 */}
         <div className="overflow-hidden">
           <motion.h1
+            aria-label={contactContent.accessibleTitle}
             initial={{
               y: "110%",
             }}
@@ -123,7 +124,7 @@ export default function ContactContent() {
 
         {/* JUDUL 2 */}
         <div className="overflow-hidden">
-          <motion.h1
+          <motion.div aria-hidden="true"
             initial={{
               y: "110%",
             }}
@@ -149,7 +150,7 @@ export default function ContactContent() {
             "
           >
             {contactContent.titleBottom}
-          </motion.h1>
+          </motion.div>
         </div>
       </section>
 
@@ -181,7 +182,7 @@ export default function ContactContent() {
           xl:px-12
         "
       >
-        <p className="text-xs uppercase tracking-[0.18em] text-white/35">
+        <p className="text-xs uppercase tracking-[0.18em] text-white/55">
           {contactContent.introLabel}
         </p>
 
@@ -245,7 +246,7 @@ export default function ContactContent() {
       font-medium
       leading-[1.2]
       tracking-[-0.035em]
-      text-white/35
+      text-white/55
 
       sm:mt-4
       sm:text-3xl
@@ -326,7 +327,7 @@ export default function ContactContent() {
           "
         >
           {/* LABEL */}
-          <p className="text-xs uppercase tracking-[0.18em] text-white/35">
+          <p className="text-xs uppercase tracking-[0.18em] text-white/55">
             {contactContent.availability.label}
           </p>
 
@@ -433,7 +434,7 @@ export default function ContactContent() {
                   pt-4
                 "
               >
-                <p className="text-xs uppercase tracking-[0.15em] text-white/30">
+                <p className="text-xs uppercase tracking-[0.15em] text-white/55">
                   {item.label}
                 </p>
 
@@ -464,7 +465,7 @@ export default function ContactContent() {
           px-5
           py-7
           text-xs
-          text-white/35
+          text-white/55
 
           sm:px-6
 
@@ -618,7 +619,7 @@ function ContactLink({
       "
     >
       {/* NOMOR */}
-      <span className="text-xs text-white/25">
+      <span className="text-xs text-white/55">
         {link.number}
       </span>
 
@@ -632,7 +633,7 @@ function ContactLink({
           text-sm
           uppercase
           tracking-[0.12em]
-          text-white/40
+          text-white/55
         "
       >
         <span className="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:text-white/70">
@@ -673,7 +674,7 @@ function ContactLink({
         className="
           hidden
           text-2xl
-          text-white/30
+          text-white/55
 
           md:block
         "

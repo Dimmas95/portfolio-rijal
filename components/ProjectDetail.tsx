@@ -33,6 +33,7 @@ import type { Project } from "@/data/projects";
 import { projectDetailContent } from "@/data/project-detail";
 import { siteConfig } from "@/data/site";
 import { getProjectNumber } from "@/lib/projectNumber";
+import { getProjectVideoEmbedUrl } from "@/lib/projectVideo";
 
 
 // ======================================================
@@ -68,8 +69,15 @@ export default function ProjectDetail({
   nextProject,
   showProjectNavigation,
 }: ProjectDetailProps) {
+  const videoEmbedUrl = project.video
+    ? getProjectVideoEmbedUrl(project.video)
+    : null;
+  const photoGallery = project.photos?.length
+    ? project.photos
+    : [{ src: project.thumbnail, alt: project.title }];
+
   return (
-    <main className="site-shell min-h-screen text-white">
+    <main lang="en" className="site-shell min-h-screen text-white">
       {/* ==================================================
           TOP NAVIGATION
       ================================================== */}
@@ -210,16 +218,11 @@ export default function ProjectDetail({
             {getProjectNumber(projectIndex)} / Project
           </span>
 
-          <span
-            className="
-              text-xs
-              text-white/40
-
-              sm:text-sm
-            "
-          >
-            {project.year}
-          </span>
+          {project.year ? (
+            <span className="text-xs text-white/55 sm:text-sm">
+              {project.year}
+            </span>
+          ) : null}
         </motion.div>
 
 
@@ -291,7 +294,7 @@ export default function ProjectDetail({
             flex-col
             gap-2
             text-sm
-            text-white/45
+            text-white/55
 
             sm:flex-row
             sm:items-center
@@ -304,13 +307,12 @@ export default function ProjectDetail({
             {project.category}
           </span>
 
-          <span className="hidden sm:inline">
-            /
-          </span>
-
-          <span>
-            {project.role}
-          </span>
+          {project.role ? (
+            <>
+              <span className="hidden sm:inline">/</span>
+              <span>{project.role}</span>
+            </>
+          ) : null}
         </motion.div>
       </section>
 
@@ -318,14 +320,8 @@ export default function ProjectDetail({
       {/* ==================================================
           VIDEO PROJECT
 
-          youtubeId berasal dari:
-          data/projects.ts
-
-          Contoh:
-          youtubeId: "abcdefghijk"
-
-          BUKAN:
-          https://youtube.com/watch?v=...
+          Sumber video berasal dari data/projects.ts.
+          Cloudinary dan YouTube memakai template yang sama.
       ================================================== */}
 
       <section
@@ -362,12 +358,9 @@ export default function ProjectDetail({
             ease: [0.22, 1, 0.36, 1],
           }}
         >
-          {project.youtubeId ? (
+          {videoEmbedUrl ? (
             // ============================================
-            // YOUTUBE PLAYER
-            //
-            // youtube-nocookie dipakai untuk embed
-            // yang lebih privacy-friendly.
+            // CLOUDINARY / YOUTUBE PLAYER
             // ============================================
             <div
               className="
@@ -379,7 +372,7 @@ export default function ProjectDetail({
               <iframe
                 className="h-full w-full"
 
-                src={`https://www.youtube-nocookie.com/embed/${project.youtubeId}`}
+                src={videoEmbedUrl}
 
                 title={project.title}
 
@@ -394,20 +387,30 @@ export default function ProjectDetail({
                 "
 
                 allowFullScreen
+                loading="lazy"
               />
             </div>
           ) : project.mediaType === "photo" ? (
             // ============================================
-            // PHOTO PROJECT
+            // PHOTO GALLERY
             // ============================================
-            <div className="relative aspect-[4/3] overflow-hidden bg-neutral-900">
-              <Image
-                src={project.thumbnail}
-                alt={project.title}
-                fill
-                sizes="(max-width: 767px) 100vw, 90vw"
-                className="object-cover"
-              />
+            <div className="grid gap-8 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-12 lg:gap-x-10 lg:gap-y-16">
+              {photoGallery.map((photo, index) => (
+                <figure key={photo.src}>
+                  <div className="relative aspect-2/3 overflow-hidden bg-neutral-900">
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      fill
+                      sizes="(max-width: 639px) 100vw, 50vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <figcaption className="mt-3 text-xs tracking-[0.12em] text-white/45">
+                    {getProjectNumber(index)} / {getProjectNumber(photoGallery.length - 1)}
+                  </figcaption>
+                </figure>
+              ))}
             </div>
           ) : (
             // ============================================
@@ -423,7 +426,7 @@ export default function ProjectDetail({
                 px-6
                 text-center
                 text-sm
-                text-white/30
+                text-white/55
               "
             >
               {projectDetailContent.videoUnavailable}
@@ -437,6 +440,7 @@ export default function ProjectDetail({
           PROJECT INFORMATION
       ================================================== */}
 
+      {project.role || project.year || project.description ? (
       <section
         className="
           border-t
@@ -483,14 +487,14 @@ export default function ProjectDetail({
             "
           >
             {/* ROLE */}
-            <ProjectMeta
+            {project.role ? <ProjectMeta
               label={
                 projectDetailContent
                   .information
                   .roleLabel
               }
               value={project.role}
-            />
+            /> : null}
 
 
             {/* CATEGORY */}
@@ -505,14 +509,12 @@ export default function ProjectDetail({
 
 
             {/* YEAR */}
-            <ProjectMeta
-              label={
-                projectDetailContent
-                  .information
-                  .yearLabel
-              }
-              value={project.year}
-            />
+            {project.year ? (
+              <ProjectMeta
+                label={projectDetailContent.information.yearLabel}
+                value={project.year}
+              />
+            ) : null}
           </div>
 
 
@@ -520,7 +522,7 @@ export default function ProjectDetail({
               PROJECT DESCRIPTION
           ================================================== */}
 
-          <motion.div
+          {project.description ? <motion.div
             initial={{
               opacity: 0,
               y: 40,
@@ -543,7 +545,7 @@ export default function ProjectDetail({
                 text-xs
                 uppercase
                 tracking-[0.18em]
-                text-white/35
+                text-white/55
               "
             >
               {
@@ -572,9 +574,10 @@ export default function ProjectDetail({
             >
               {project.description}
             </p>
-          </motion.div>
+          </motion.div> : null}
         </div>
       </section>
+      ) : null}
 
 
       {/* ==================================================
@@ -629,7 +632,7 @@ export default function ProjectDetail({
               text-xs
               uppercase
               tracking-[0.15em]
-              text-white/30
+              text-white/55
             "
           >
             ←{" "}
@@ -662,7 +665,7 @@ export default function ProjectDetail({
           </h2>
 
 
-          <p className="mt-3 text-sm text-white/35">
+          <p className="mt-3 text-sm text-white/55">
             {previousProject.category} /{" "}
             {previousProject.year}
           </p>
@@ -699,7 +702,7 @@ export default function ProjectDetail({
               text-xs
               uppercase
               tracking-[0.15em]
-              text-white/30
+              text-white/55
             "
           >
             {
@@ -732,7 +735,7 @@ export default function ProjectDetail({
           </h2>
 
 
-          <p className="mt-3 text-sm text-white/35">
+          <p className="mt-3 text-sm text-white/55">
             {nextProject.category} /{" "}
             {nextProject.year}
           </p>
@@ -757,7 +760,7 @@ export default function ProjectDetail({
           px-5
           py-7
           text-xs
-          text-white/35
+          text-white/55
 
           sm:px-6
 
@@ -830,7 +833,7 @@ function ProjectMeta({
           text-xs
           uppercase
           tracking-[0.15em]
-          text-white/30
+          text-white/55
         "
       >
         {label}

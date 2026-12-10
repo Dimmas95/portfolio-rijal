@@ -112,7 +112,7 @@ export default function ExperienceContent() {
           </span>
 
           {/* LABEL KANAN */}
-          <span className="text-right text-xs text-white/40 sm:text-sm">
+          <span className="text-right text-xs text-white/55 sm:text-sm">
             {experienceContent.sideLabel}
           </span>
         </motion.div>
@@ -124,6 +124,7 @@ export default function ExperienceContent() {
 
         <div className="overflow-hidden">
           <motion.h1
+            aria-label={experienceContent.accessibleTitle}
             initial={{
               y: "110%",
             }}
@@ -162,7 +163,7 @@ export default function ExperienceContent() {
         ================================================== */}
 
         <div className="overflow-hidden">
-          <motion.h1
+          <motion.div aria-hidden="true"
             initial={{
               y: "110%",
             }}
@@ -192,7 +193,7 @@ export default function ExperienceContent() {
             "
           >
             {experienceContent.titleBottom}
-          </motion.h1>
+          </motion.div>
         </div>
       </section>
 
@@ -246,7 +247,7 @@ export default function ExperienceContent() {
           transition={{
             duration: 0.7,
           }}
-          className="text-xs uppercase tracking-[0.18em] text-white/35"
+          className="text-xs uppercase tracking-[0.18em] text-white/55"
         >
           {experienceContent.introLabel}
         </motion.p>
@@ -320,7 +321,7 @@ export default function ExperienceContent() {
         {experienceContent.experiences.map(
           (experience, index) => (
             <ExperienceItem
-              key={`${experience.number}-${experience.period}`}
+              key={`${experience.role}-${experience.company}-${experience.period}`}
               experience={experience}
               index={index}
             />
@@ -371,7 +372,7 @@ export default function ExperienceContent() {
           "
         >
           {/* LABEL */}
-          <p className="text-xs uppercase tracking-[0.18em] text-white/35">
+          <p className="text-xs uppercase tracking-[0.18em] text-white/55">
             {experienceContent.collaborativeExperience.label}
           </p>
 
@@ -414,12 +415,12 @@ export default function ExperienceContent() {
                 >
                   {/* NOMOR OTOMATIS + PERIODE */}
                   <div className="flex items-center justify-between gap-6 sm:block">
-                    <span className="text-xs text-white/30">
+                    <span className="text-xs text-white/55">
                       {String(index + 1).padStart(2, "0")}
                     </span>
 
                     {item.period && (
-                      <p className="text-xs tracking-wide text-white/45 sm:mt-4 sm:leading-relaxed">
+                      <p className="text-xs tracking-wide text-white/55 sm:mt-4 sm:leading-relaxed">
                         {item.period}
                       </p>
                     )}
@@ -460,7 +461,7 @@ export default function ExperienceContent() {
                               px-3
                               py-1.5
                               text-[11px]
-                              text-white/45
+                              text-white/55
 
                               sm:px-4
                               sm:py-2
@@ -510,7 +511,7 @@ export default function ExperienceContent() {
         "
       >
         {/* LABEL */}
-        <p className="mb-8 text-xs uppercase tracking-[0.18em] text-white/35">
+        <p className="mb-8 text-xs uppercase tracking-[0.18em] text-white/55">
           {experienceContent.cta.label}
         </p>
 
@@ -556,7 +557,7 @@ export default function ExperienceContent() {
                 {link.label}
               </span>
 
-              <span className="shrink-0 text-2xl text-white/40 sm:text-3xl">
+              <span className="shrink-0 text-2xl text-white/55 sm:text-3xl">
                 →
               </span>
             </div>
@@ -585,7 +586,7 @@ export default function ExperienceContent() {
           px-5
           py-7
           text-xs
-          text-white/35
+          text-white/55
 
           sm:px-6
 
@@ -695,8 +696,8 @@ function ExperienceItem({
         "
       >
         {/* NOMOR */}
-        <span className="text-xs text-white/25">
-          {experience.number}
+        <span className="text-xs text-white/55">
+          {String(index + 1).padStart(2, "0")}
         </span>
 
         {/* PERIODE */}
@@ -731,7 +732,7 @@ function ExperienceItem({
 
 
         {/* PERUSAHAAN / STATUS */}
-        <p className="mt-3 text-base text-white/40 md:text-lg">
+        <p className="mt-3 text-base text-white/55 md:text-lg">
           {experience.company}
         </p>
 
@@ -774,7 +775,7 @@ function ExperienceItem({
                   px-3
                   py-1.5
                   text-[11px]
-                  text-white/45
+                  text-white/55
 
                   sm:px-4
                   sm:py-2

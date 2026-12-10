@@ -18,7 +18,7 @@ export const homeContent = {
 
     // Deskripsi singkat di bawah Hero
     description:
-      "Creative Media Specialist",
+      "I shoot, edit, and create for social media.",
   },
 
   selectedVisuals: {
@@ -30,5 +30,6 @@ export const homeContent = {
 
     // Tombol menuju halaman semua project
     viewAllLabel: "View All Projects",
+    contactLabel: "Get in Touch",
   },
 };

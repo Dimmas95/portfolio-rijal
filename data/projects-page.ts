@@ -14,7 +14,7 @@
 // - tahun
 // - role
 // - thumbnail
-// - YouTube
+// - sumber video Cloudinary / YouTube
 // - deskripsi
 //
 // gunakan:
@@ -27,7 +27,7 @@ export const projectsPageContent = {
     seo: {
   title: "Projects",
   description:
-    "Kumpulan project videography dan editing yang telah saya kerjakan.",
+    "Kumpulan karya fotografi, video, dan editing Rijal Fatkhuroziq.",
 },
   // ====================================================
   // HERO
@@ -40,6 +40,7 @@ export const projectsPageContent = {
   titleTop: "SELECTED",
 
   titleBottom: "/WORKS",
+  accessibleTitle: "Selected Works",
 
 
   // ====================================================
@@ -49,7 +50,7 @@ export const projectsPageContent = {
   introLabel: "Portfolio",
 
   intro:
-    "A body of work developed through distinct processes of filming, editing, pacing, and visual approaches for each project.",
+    "A selection of work, shaped by the way I shoot and edit each story.",
 
 
   // ====================================================

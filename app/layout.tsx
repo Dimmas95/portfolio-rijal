@@ -74,7 +74,7 @@ export const metadata: Metadata = {
   // TITLE
   //
   // Homepage:
-  // Rijal Fatkhuroziq — Editor & Videographer
+  // Rijal Fatkhuroziq — Visual Content & Social Media
   //
   // Halaman lain:
   // About — Rijal Fatkhuroziq

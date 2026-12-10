@@ -108,7 +108,7 @@ export default function AboutContent() {
             {aboutContent.pageLabel}
           </span>
 
-          <span className="text-right text-xs text-white/40 sm:text-sm">
+          <span className="text-right text-xs text-white/55 sm:text-sm">
             {siteConfig.name}
           </span>
         </motion.div>
@@ -117,6 +117,7 @@ export default function AboutContent() {
         {/* JUDUL BARIS 1 */}
         <div className="overflow-hidden">
           <motion.h1
+            aria-label={aboutContent.accessibleTitle}
             initial={{
               y: "110%",
             }}
@@ -148,7 +149,7 @@ export default function AboutContent() {
 
         {/* JUDUL BARIS 2 */}
         <div className="overflow-hidden">
-          <motion.h1
+          <motion.div aria-hidden="true"
             initial={{
               y: "110%",
             }}
@@ -174,7 +175,7 @@ export default function AboutContent() {
             "
           >
             {aboutContent.titleBottom}
-          </motion.h1>
+          </motion.div>
         </div>
       </section>
 
@@ -235,7 +236,7 @@ export default function AboutContent() {
             <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/10 via-transparent to-white/5" />
           </div>
 
-          <p className="mt-4 text-xs uppercase tracking-[0.18em] text-white/35">
+          <p className="mt-4 text-xs uppercase tracking-[0.18em] text-white/55">
             {aboutContent.introLabel}
           </p>
         </motion.div>
@@ -259,10 +260,7 @@ export default function AboutContent() {
           }}
           className="max-w-5xl space-y-8"
         >
-          {[
-            aboutContent.introGreeting,
-            aboutContent.introEducation,
-          ].map(
+          {aboutContent.introParagraphs.map(
             (paragraph, index) => (
               <p
                 key={index}
@@ -316,7 +314,7 @@ export default function AboutContent() {
           "
         >
           {/* LABEL */}
-          <p className="text-xs uppercase tracking-[0.18em] text-white/35">
+          <p className="text-xs uppercase tracking-[0.18em] text-white/55">
             {aboutContent.servicesSection.label}
           </p>
 
@@ -393,7 +391,7 @@ export default function AboutContent() {
                       md:py-10
                     "
                   >
-                    <span className="text-xs text-white/30">
+                    <span className="text-xs text-white/55">
                       {service.number}
                     </span>
 
@@ -454,7 +452,7 @@ export default function AboutContent() {
           xl:px-12
         "
       >
-        <p className="mb-10 text-xs uppercase tracking-[0.18em] text-white/35">
+        <p className="mb-10 text-xs uppercase tracking-[0.18em] text-white/55">
           {aboutContent.skills.label}
         </p>
 
@@ -506,7 +504,7 @@ export default function AboutContent() {
                 "
               >
                 <div className="flex items-start justify-between gap-5">
-                  <span className="text-xs text-white/25">
+                  <span className="text-xs text-white/55">
                     {item.number}
                   </span>
 
@@ -530,9 +528,11 @@ export default function AboutContent() {
                   {item.title}
                 </h3>
 
-                <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/50 md:text-base">
-                  {item.description}
-                </p>
+                {item.description && (
+                  <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/50 md:text-base">
+                    {item.description}
+                  </p>
+                )}
               </motion.article>
             )
           )}
@@ -565,7 +565,7 @@ export default function AboutContent() {
           xl:px-12
         "
       >
-        <p className="mb-8 text-xs uppercase tracking-[0.18em] text-white/35">
+        <p className="mb-8 text-xs uppercase tracking-[0.18em] text-white/55">
           {aboutContent.cta.label}
         </p>
 
@@ -600,7 +600,7 @@ export default function AboutContent() {
                 {link.label}
               </span>
 
-              <span className="shrink-0 text-2xl text-white/40 sm:text-3xl">
+              <span className="shrink-0 text-2xl text-white/55 sm:text-3xl">
                 →
               </span>
             </div>
@@ -626,7 +626,7 @@ export default function AboutContent() {
           px-5
           py-7
           text-xs
-          text-white/35
+          text-white/55
 
           sm:px-6
 

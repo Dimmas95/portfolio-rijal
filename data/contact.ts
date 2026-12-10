@@ -15,7 +15,7 @@ export const contactContent = {
 seo: {
   title: "Contact",
   description:
-    "Hubungi Rijal Fatkhuroziq untuk kolaborasi atau project videography dan editing.",
+    "Hubungi Rijal Fatkhuroziq untuk pekerjaan di bidang editing, produksi konten visual, dan media sosial.",
 },
   // ====================================================
   // HERO
@@ -32,6 +32,8 @@ seo: {
 
   titleBottom:
     "/CREATE",
+  accessibleTitle:
+    "Let's Create",
 
 
   // ====================================================
@@ -42,10 +44,10 @@ seo: {
     "Get In Touch",
 
   introMain:
-    "Have a project or idea, or want to collaborate?",
+    "Looking for someone to shoot, edit, or create content?",
 
   introSecondary:
-    "Let's build something visually appealing.",
+    "I'd be glad to hear what you're working on.",
 
 
   // ====================================================
@@ -78,7 +80,7 @@ seo: {
         "@jaalllllll_",
 
       href:
-        "https://instagram.com/",
+        "https://www.instagram.com/jaalllllll_/",
     },
 
     {
@@ -105,10 +107,10 @@ seo: {
       "Availability",
 
     text:
-      "Available for selected freelance projects & collaborations.",
+      "I'm looking for a full-time role in editing, content production, or social media.",
 
     status:
-      "Open for opportunities",
+      "Open to full-time work",
   },
 
 
@@ -130,15 +132,15 @@ seo: {
         "Focus",
 
       value:
-        "Editing / Videography",
+        "Visual Content / Social Media",
     },
 
     {
       label:
-        "Work",
+        "Looking For",
 
       value:
-        "Freelance / Collaboration",
+        "A full-time role",
     },
   ],
 };

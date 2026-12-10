@@ -15,6 +15,8 @@
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/data/site";
 
+export const dynamic = "force-static";
+
 
 // ======================================================
 // UKURAN FAVICON

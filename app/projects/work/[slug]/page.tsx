@@ -20,6 +20,7 @@ import { notFound } from "next/navigation";
 import ProjectDetail from "@/components/ProjectDetail";
 
 import { projects } from "@/data/projects";
+import { siteConfig } from "@/data/site";
 
 
 // ======================================================
@@ -71,12 +72,13 @@ export async function generateMetadata({
     };
   }
 
+  const description = project.description ?? siteConfig.description;
+
 
   return {
     title: project.title,
 
-    description:
-      project.description,
+    description,
 
     alternates: {
       canonical:
@@ -87,8 +89,7 @@ export async function generateMetadata({
       title:
         project.title,
 
-      description:
-        project.description,
+      description,
 
       type:
         "article",
@@ -111,8 +112,7 @@ export async function generateMetadata({
       title:
         project.title,
 
-      description:
-        project.description,
+      description,
 
       images: [
         project.thumbnail,

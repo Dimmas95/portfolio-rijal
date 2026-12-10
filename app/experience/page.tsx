@@ -38,7 +38,7 @@ export const metadata: Metadata = {
 
 export default function ExperiencePage() {
   return (
-    <main className="site-shell min-h-screen text-white">
+    <main lang="en" className="site-shell min-h-screen text-white">
       <Navbar />
 
       <ExperienceContent />

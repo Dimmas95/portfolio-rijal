@@ -1,7 +1,7 @@
 // ======================================================
-// KONTEN HALAMAN EXPERIENCE
-//
-// KONTEN - BOLEH DIEDIT
+// KONTEN HALAMAN EXPERIENCE - BOLEH DIEDIT
+// Urutkan pengalaman dari yang terbaru ke yang terlama.
+// Nomor tampilan dibuat otomatis oleh component.
 // ======================================================
 
 export type CollaborativeExperienceItem = {
@@ -12,257 +12,105 @@ export type CollaborativeExperienceItem = {
 };
 
 export const experienceContent = {
+  seo: {
+    title: "Experience",
+    description:
+      "Pengalaman kerja Rijal Fatkhuroziq dalam editing, produksi foto dan video, serta konten media sosial.",
+  },
 
-    seo: {
-  title: "Experience",
-  description:
-    "Pengalaman kerja dan proyek yang telah saya kerjakan sebagai editor dan videographer.",
-},
-  // ====================================================
-  // HERO
-  // ====================================================
+  pageLabel: "03 / Experience",
+  sideLabel: "Selected Timeline",
+  titleTop: "EXPERI",
+  titleBottom: "/ENCE",
+  accessibleTitle: "Experience",
 
-  pageLabel:
-    "03 / Experience",
-
-  sideLabel:
-    "Selected Timeline",
-
-  titleTop:
-    "EXPERI",
-
-  titleBottom:
-    "/ENCE",
-
-
-  // ====================================================
-  // INTRO
-  // ====================================================
-
-  introLabel:
-    "WORK EXPERIENCE",
-
+  introLabel: "WORK EXPERIENCE",
   intro:
-    "",
-
-
-  // ====================================================
-  // RIWAYAT PENGALAMAN
-  //
-  // EDIT BAGIAN INI ketika pengguna memberikan
-  // pengalaman kerja sebenarnya.
-  // ====================================================
+    "My work has taken me from live television and field shoots to freelance video production.",
 
   experiences: [
     {
-      number: "01",
-
-      period:
-        "November 2022 — January 2023",
-
-      role:
-        "PT Yogyakarta Tugu Televisi (Jogja TV)",
-
-      company:
-        "",
-
+      period: "October 2021 — Present",
+      role: "Videographer & Editor",
+      company: "Freelance",
       description:
-        "Being cameramen in the studio and outside the studio, both live and tapping.",
-
-      // TAG / LABEL DI BAWAH DESKRIPSI
-      // Tambahkan atau hapus teks di dalam array ini.
-      // Gunakan services: [] jika tidak ingin menampilkan tag.
+        "Working across videography, photography, drone footage, and editing.",
+      services: ["Videographer", "Photographer", "Drone Pilot", "Editor"],
+    },
+    {
+      period: "May 2024 — February 2025",
+      role: "Human Resources, Data & Information",
+      company: "Panwaslu Kecamatan Jumo",
+      description:
+        "Worked with HR, data, and information while handling social media content and event documentation.",
       services: [
-        "Cameramen",
-        
+        "Social Media",
+        "Content Production",
+        "Copywriting",
+        "Event Documentation",
       ],
     },
-
     {
-      number: "02",
-
-      period:
-        "Desember 2023 — Maret 2024",
-
-      role:
-        "Video Trip Jogja",
-
-      company:
-        "",
-
-      description:
-        "Become a videographer and become a editor.",
-
-      // TAG / LABEL DI BAWAH DESKRIPSI
-      services: [
-        "Videographer",
-        "Editor",
-        
-      ],
+      period: "December 2023 — March 2024",
+      role: "Videographer & Editor",
+      company: "Video Trip Jogja",
+      description: "Shot and edited video content.",
+      services: ["Videographer", "Editor"],
     },
-
     {
-      number: "03",
-
-      period:
-        "Mei 2024 — Februari 2025",
-
-      role:
-        "Panwaslu Kecamatan Jumo",
-
-      company:
-        "",
-
+      period: "November 2022 — January 2023",
+      role: "Camera Operator",
+      company: "PT Yogyakarta Tugu Televisi (Jogja TV)",
       description:
-        "Human resources, Data and Information Division.",
-
-      // TAG / LABEL DI BAWAH DESKRIPSI
-      services: [
-        "Managing Social Media (Instagram&Facebook)",
-        "Content Design & Production",
-        "Content Strategy & Copywriting",
-        "Documenting Every Event",
-      ],
-    },
-
-    {
-      number: "04",
-
-      period:
-        "Oktober 2021 — Now",
-
-      role:
-        "Freelance",
-
-      company:
-        "",
-
-      description:
-        "",
-
-      // TAG / LABEL DI BAWAH DESKRIPSI
-      services: [
-        "Videographer",
-        "Photograper",
-        "Pilot Drone",
-        "Editor",
-      ],
+        "Operated cameras in and outside the studio for live and recorded productions.",
+      services: ["Camera Operation"],
     },
   ],
 
-
-  // ====================================================
-  // COLLABORATIVE EXPERIENCE / PENGALAMAN ORGANISASI
-  //
-  // Setiap object di dalam items adalah satu pengalaman.
-  // - Tambah/hapus object untuk mengatur pengalaman.
-  // - period boleh diubah atau dihapus.
-  // - services boleh ditambah, dikurangi, atau dihapus.
-  //
-  // Nomor tampil dihitung otomatis dari urutan array.
-  // ====================================================
-
   collaborativeExperience: {
-    label:
-      "Organizational Experience",
-
+    label: "Organizational Experience",
     items: [
       {
-        period:
-          "Maret 2021 — Desember 2022",
-
-        title:
-          "KPM Temanggung-Yogyakarta",
-
+        period: "July 2025 — Present",
+        title: "AKSARA",
         description:
-          "Become a Videographer, Photograper, and Editor.",
-
-        services: [
-          "Managing Social Media (Instagram)",
-          "Content Design and Production",
-          "Content Strategy and Copywriting",
-          "Documenting Every Event",
-        ],
+          "Documenting events through video, drone footage, and editing.",
+        services: ["Videographer", "Drone Pilot", "Editor"],
       },
-
       {
-        period:
-          "Maret 2022 — April 2023",
-
-        title:
-          "Sambirejo 1/Generus Baiturroyan",
-
+        period: "March 2022 — April 2023",
+        title: "Sambirejo 1/Generus Baiturroyan",
         description:
-          "Documenting every event, both videos and photos, and editing them.",
-
+          "Filmed and photographed events, then edited the material.",
+        services: ["Videographer", "Photographer", "Editor"],
+      },
+      {
+        period: "March 2021 — December 2022",
+        title: "KPM Temanggung-Yogyakarta",
+        description:
+          "Created photo and video content and helped manage the organization's social media.",
         services: [
           "Videographer",
-          "Photograper",
+          "Photographer",
           "Editor",
+          "Social Media",
         ],
       },
-
       {
-        period:
-          "Juli 2025 — Now",
-
-        title:
-          "AKSARA",
-
+        period: "2020 — 2021",
+        title: "LINES DPD Kabupaten Temanggung",
         description:
-          "Documenting every event, both videos and photos, and editing them.",
-
-        services: [
-          "Videographer",
-          "Pilot Drone",
-          "Editor",
-        ],
-      },
-
-      {
-        period:
-          "2020 — 2021",
-
-        title:
-          "LINES DPD Kabupaten Temanggung",
-
-        description:
-          "Documenting every event, both videos and photos, and editing them.",
-
-        services: [
-          "Videographer",
-          "Pilot Drone",
-          "Editor",
-        ],
+          "Documented events through video and photography and edited the footage.",
+        services: ["Videographer", "Drone Pilot", "Editor"],
       },
     ] as CollaborativeExperienceItem[],
   },
 
-
-  // ====================================================
-  // CTA
-  // ====================================================
-
   cta: {
-    label:
-      "Continue Exploring",
-
+    label: "Continue Exploring",
     links: [
-      {
-        label:
-          "Projects",
-
-        href:
-          "/projects",
-      },
-
-      {
-        label:
-          "Contact",
-
-        href:
-          "/contact",
-      },
+      { label: "Projects", href: "/projects" },
+      { label: "Contact", href: "/contact" },
     ],
   },
 };

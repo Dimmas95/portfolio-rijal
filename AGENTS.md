@@ -9,6 +9,8 @@ Project ini adalah website portfolio custom frontend untuk **Rijal Fatkhuroziq**
 
 - Editor
 - Videographer
+- Photographer
+- Konten media sosial
 - Visual storytelling
 
 Website awalnya direferensikan dari desain portfolio Framer, tetapi implementasi sekarang dibuat sebagai custom frontend agar lebih fleksibel, ringan, mudah dikembangkan, dan tidak bergantung pada kredit Framer.
@@ -35,7 +37,8 @@ Gunakan stack yang sudah ada. Jangan mengganti framework/library utama tanpa ala
 - Tailwind CSS
 - Motion (`motion/react`)
 - Next Image
-- YouTube embed menggunakan `youtube-nocookie.com`
+- Cloudinary Video Player untuk video saat ini
+- YouTube embed menggunakan `youtube-nocookie.com` sebagai opsi tambahan
 
 Development environment utama:
 
@@ -179,17 +182,24 @@ Data project individual **jangan diletakkan di file ini**.
 
 Ini adalah sumber utama semua project.
 
-Struktur project yang dituju:
+Struktur project saat ini:
 
 ```ts
+export type ProjectVideo =
+  | { provider: "cloudinary"; cloudName: string; publicId: string }
+  | { provider: "youtube"; id: string };
+
 export type Project = {
   slug: string;
   title: string;
   category: string;
-  year: string;
-  role: string;
-  description: string;
-  youtubeId: string;
+  mediaType: "video" | "photo";
+  featuredOnHome: boolean;
+  year?: string;
+  role?: string;
+  description?: string;
+  video?: ProjectVideo;
+  photos?: { src: string; alt: string; position?: string }[];
   thumbnail: string;
 };
 ```
@@ -201,10 +211,12 @@ Contoh:
   slug: "company-profile-abc",
   title: "Company Profile ABC",
   category: "Commercial",
+  mediaType: "video",
+  featuredOnHome: true,
   year: "2026",
   role: "Editor / Videographer",
   description: "Deskripsi project...",
-  youtubeId: "YOUTUBE_ID",
+  video: { provider: "cloudinary", cloudName: "NAMA_CLOUD", publicId: "ID_VIDEO" },
   thumbnail: "/projects/company-profile-abc.jpg",
 }
 ```
@@ -468,7 +480,7 @@ data/site.ts
 
 Konten section dari `data/home.ts`.
 
-Project dari `data/projects.ts`.
+Project dari `data/projects.ts`. Beranda hanya menampilkan paling banyak empat project dengan `featuredOnHome: true`; halaman `/projects` tetap menampilkan semuanya.
 
 Desktop:
 
@@ -581,6 +593,8 @@ Site identity berasal dari `data/site.ts`.
 
 Nomor project dihitung via `getProjectNumber(projectIndex)`.
 
+Project foto dapat menyimpan beberapa gambar di `photos`. Halaman detail menampilkan semuanya dalam galeri potret. `year` boleh dikosongkan sampai tahun pemotretan diketahui.
+
 ---
 
 ## 9. Page Transition
@@ -660,7 +674,7 @@ public/projects/
 Contoh:
 
 ```text
-public/projects/project-01.jpg
+public/projects/wsb.jpg
 ```
 
 ### Next Image `sizes`
@@ -695,23 +709,33 @@ Jika muncul lagi, periksa semua `sizes=` terutama pada image yang memakai `prior
 
 ---
 
-## 12. YouTube
+## 12. Video Project
 
-Project menyimpan hanya YouTube ID:
+Project menyimpan identitas video di `data/projects.ts`, bukan URL embed penuh. Video saat ini memakai Cloudinary:
 
 ```ts
-youtubeId: "abc123xyz"
+video: {
+  provider: "cloudinary",
+  cloudName: "pmmcquvo",
+  publicId: "WSB",
+}
 ```
 
-JANGAN simpan full URL.
+Opsi YouTube tetap didukung:
 
-Embed:
+```ts
+video: { provider: "youtube", id: "abc123xyz" }
+```
+
+`lib/projectVideo.ts` membuat URL iframe untuk kedua penyedia. Jika project video tidak memiliki `video`, tampilkan fallback "Video belum tersedia". Project foto tidak memerlukan `video`.
+
+Thumbnail Cloudinary saat ini berasal dari frame video dan disimpan secara lokal di `public/projects/`.
+
+Format Cloudinary yang dipakai:
 
 ```text
-https://www.youtube-nocookie.com/embed/{youtubeId}
+https://player.cloudinary.com/embed/?cloud_name={cloudName}&public_id={publicId}
 ```
-
-Jika `youtubeId` kosong, tampilkan fallback "Video belum tersedia".
 
 ---
 
@@ -756,6 +780,12 @@ app/sitemap.ts
 ---
 
 ## 14. Deployment Plan
+
+Target awal adalah Cloudflare Pages static export di `rjlftkhrzq.pages.dev`. Build dan pratinjau lokal sudah diuji. Proyek Cloudflare belum dibuat atau dipublikasikan.
+
+`next.config.ts` memakai `output: "export"` dan `images.unoptimized` untuk Pages. `npm run build` menghasilkan `out/`; `npm run preview` menjalankan `wrangler pages dev out`. `public/_headers` memberi tipe PNG untuk `/icon`, `/opengraph-image`, dan `/twitter-image`.
+
+Pengaturan Pages: nama proyek `rjlftkhrzq`, branch `main`, build command `npm run build`, output directory `out`, dan build variable `NEXT_PUBLIC_SITE_URL=https://rjlftkhrzq.pages.dev`. Jika nanti domain `.com` tersedia, ubah variable tersebut dan deploy ulang.
 
 Belum jadikan deployment assumptions sebagai fakta jika belum diverifikasi.
 
@@ -827,7 +857,7 @@ Cek:
 - title wrapping
 - long project titles
 - email / WhatsApp text
-- YouTube aspect ratio
+- video aspect ratio
 - mobile menu
 - Previous / Next
 - project grid
@@ -1154,3 +1184,13 @@ Saat berkomunikasi dengan pemilik project:
 ---
 
 **End of AGENTS.md**
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

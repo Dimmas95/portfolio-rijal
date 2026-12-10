@@ -8,6 +8,8 @@ import { ImageResponse } from "next/og";
 
 import { siteConfig } from "@/data/site";
 
+export const dynamic = "force-static";
+
 
 export const alt =
   `${siteConfig.name} — ${siteConfig.role}`;

@@ -29,6 +29,12 @@ import { homeContent } from "@/data/home";
 import { projects } from "@/data/projects";
 import { getProjectNumber } from "@/lib/projectNumber";
 
+// Beranda menampilkan paling banyak empat karya pilihan.
+// Pilih karya melalui featuredOnHome di data/projects.ts.
+const featuredProjects = projects
+  .filter((project) => project.featuredOnHome)
+  .slice(0, 4);
+
 
 // ======================================================
 // MEDIA BADGE
@@ -79,7 +85,7 @@ function MediaBadge({
           </svg>
         )}
       </span>
-      {isVideo ? "Film" : "Photo"}
+      {isVideo ? "Video" : "Photo"}
     </span>
   );
 }
@@ -100,15 +106,15 @@ export default function SelectedVisuals() {
     activeSlug,
     setActiveSlug,
   ] = useState(
-    projects[0]?.slug ?? ""
+    featuredProjects[0]?.slug ?? ""
   );
 
 
   const activeProject =
-    projects.find(
+    featuredProjects.find(
       (project) =>
         project.slug === activeSlug
-    ) ?? projects[0];
+    ) ?? featuredProjects[0];
 
 
   // ====================================================
@@ -206,7 +212,7 @@ export default function SelectedVisuals() {
           className="
             text-right
             text-xs
-            text-white/40
+            text-white/55
 
             sm:text-sm
           "
@@ -230,7 +236,7 @@ export default function SelectedVisuals() {
       ================================================== */}
 
       <div className="lg:hidden">
-        {projects.map(
+        {featuredProjects.map(
           (
             project,
             index
@@ -298,7 +304,7 @@ export default function SelectedVisuals() {
                   <span
                     className="
                       text-xs
-                      text-white/25
+                      text-white/55
                     "
                   >
                     {
@@ -338,7 +344,7 @@ export default function SelectedVisuals() {
                         items-center
                         gap-3
                         text-xs
-                        text-white/40
+                        text-white/55
 
                         md:hidden
                       "
@@ -349,15 +355,12 @@ export default function SelectedVisuals() {
                         }
                       </span>
 
-                      <span>
-                        /
-                      </span>
-
-                      <span>
-                        {
-                          project.year
-                        }
-                      </span>
+                      {project.year ? (
+                        <>
+                          <span>/</span>
+                          <span>{project.year}</span>
+                        </>
+                      ) : null}
                     </div>
                   </div>
 
@@ -368,7 +371,7 @@ export default function SelectedVisuals() {
                       hidden
                       text-right
                       text-xs
-                      text-white/40
+                      text-white/55
 
                       md:block
                     "
@@ -379,11 +382,7 @@ export default function SelectedVisuals() {
                       }
                     </p>
 
-                    <p className="mt-1">
-                      {
-                        project.year
-                      }
-                    </p>
+                    {project.year ? <p className="mt-1">{project.year}</p> : null}
                   </div>
                 </div>
 
@@ -444,7 +443,7 @@ export default function SelectedVisuals() {
         ================================================== */}
 
         <div>
-          {projects.map(
+          {featuredProjects.map(
             (
               project,
               index
@@ -544,7 +543,7 @@ export default function SelectedVisuals() {
                         ${
                           active
                             ? "text-white"
-                            : "text-white/45"
+                            : "text-white/55"
                         }
                       `}
                     >
@@ -565,7 +564,7 @@ export default function SelectedVisuals() {
                         ${
                           active
                             ? "text-white/50"
-                            : "text-white/25"
+                            : "text-white/55"
                         }
                       `}
                     >
@@ -575,11 +574,7 @@ export default function SelectedVisuals() {
                         }
                       </p>
 
-                      <p className="mt-1">
-                        {
-                          project.year
-                        }
-                      </p>
+                      {project.year ? <p className="mt-1">{project.year}</p> : null}
                     </div>
                   </TransitionLink>
                 </motion.div>
@@ -603,8 +598,12 @@ export default function SelectedVisuals() {
               top-8
             "
           >
-            <div
+            <TransitionLink
+              href={`/projects/work/${activeProject.slug}`}
+              aria-label={`${activeProject.mediaType === "video" ? "Tonton video" : "Lihat foto"} ${activeProject.title}`}
+              data-cursor="view"
               className="
+                block
                 relative
                 aspect-4/3
                 overflow-hidden
@@ -685,11 +684,11 @@ export default function SelectedVisuals() {
               <div className="absolute bottom-5 left-5">
                 <MediaBadge type={activeProject.mediaType} />
               </div>
-            </div>
+            </TransitionLink>
 
 
             {/* PREVIEW INFO */}
-            <div
+            {activeProject.role || activeProject.year ? <div
               className="
                 mt-4
                 flex
@@ -697,21 +696,13 @@ export default function SelectedVisuals() {
                 justify-between
                 gap-8
                 text-xs
-                text-white/40
+                text-white/55
               "
             >
-              <span>
-                {
-                  activeProject.role
-                }
-              </span>
+              {activeProject.role ? <span>{activeProject.role}</span> : null}
 
-              <span>
-                {
-                  activeProject.year
-                }
-              </span>
-            </div>
+              {activeProject.year ? <span>{activeProject.year}</span> : null}
+            </div> : null}
           </div>
         </div>
       </div>
@@ -738,6 +729,10 @@ export default function SelectedVisuals() {
         }}
         className="
           mt-12
+          flex
+          flex-wrap
+          gap-x-8
+          gap-y-5
 
           md:mt-16
 
@@ -775,6 +770,15 @@ export default function SelectedVisuals() {
               group-hover:translate-x-1
             "
           >
+            →
+          </span>
+        </TransitionLink>
+        <TransitionLink
+          href="/contact"
+          className="group inline-flex items-center gap-3 text-sm text-white/60 transition-colors duration-300 hover:text-white"
+        >
+          <span>{homeContent.selectedVisuals.contactLabel}</span>
+          <span className="transition-transform duration-300 group-hover:translate-x-1">
             →
           </span>
         </TransitionLink>

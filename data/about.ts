@@ -13,7 +13,7 @@ export const aboutContent = {
   title: "About",
 
   description:
-    "Tentang Rijal Fatkhuroziq, editor dan videographer yang berfokus pada visual storytelling, video editing, dan produksi video.",
+    "Tentang Rijal Fatkhuroziq dan pengalamannya dalam editing, fotografi, video, dan konten media sosial.",
 },
   // ====================================================
   // HERO
@@ -23,6 +23,7 @@ export const aboutContent = {
 
   titleTop: "ABOUT",
   titleBottom: "/ME",
+  accessibleTitle: "About Me",
 
 
   // ====================================================
@@ -34,22 +35,12 @@ export const aboutContent = {
   profileImage: "/profile/rijal.jpg",
 
   profileImageAlt:
-    "Rijal Fatkhuroziq, editor dan videographer",
-
-  introGreeting:
-    "Hi, I am Rijal Fatkhuroziq.",
-
-  introEducation:
-    "A graduate of Amikom University Yogyakarta majoring in Communication Studies, with skills and interests in videography, photography, drone piloting, and video editing. Experienced in social media, broadcasting, journalism, cinematography, and editorial work, and able to work independently or as part of a team.",
+    "Portrait of Rijal Fatkhuroziq",
 
   introParagraphs: [
-    "Hi, I’m Rijal Fatkhuroziq, a graduate of Amikom University Yogyakarta majoring in Communication Studies.",
-
-    "I have skills and interests in videography, photography, drone piloting, and video editing. I’m experienced in social media, broadcasting, journalism, cinematography, and editorial work, and able to work independently or as part of a team.",
+    "Hi, I'm Rijal Fatkhuroziq.",
+    "I studied Communication at Amikom University Yogyakarta. My experience spans videography, photography, drone piloting, editing, broadcasting, journalism, and social media.",
   ],
-
-  intro:
-    "Hi, I’m Rijal Fatkhuroziq S.I.Kom A graduate of Amikom University Yogyakarta majoring in Communication Studies with skills and interests in Videography, Photography, Drone Piloting, and Video Editing. Experienced in various aspects of communication, including social media, broadcasting, journalism, cinematography, and editorial. Able to work independently or in a team to achieve set goals.",
 
 
   // ====================================================
@@ -60,7 +51,7 @@ export const aboutContent = {
     label: "What I Do",
 
     heading:
-      "From footage to final frame.",
+      "Behind the camera and in the edit.",
 
     services: [
       {
@@ -69,7 +60,7 @@ export const aboutContent = {
         title: "Video Editing",
 
         description:
-          "Building rhythm, structure, and emotion so that a story feels natural and has direction.",
+          "Finding the pace and structure that help a story come through.",
       },
 
       {
@@ -78,16 +69,32 @@ export const aboutContent = {
         title: "Videography",
 
         description:
-          "Capturing visuals while considering composition, movement, lighting, and editing requirements.",
+          "Shooting with the edit in mind, from light and movement to the details in each frame.",
       },
 
       {
         number: "03",
 
+        title: "Photography",
+
+        description:
+          "Capturing moments and details with attention to light and composition.",
+      },
+      {
+        number: "04",
+
         title: "Visual Storytelling",
 
         description:
-          "Connecting concepts, footage, music, sound, and pacing into a single visual experience.",
+          "Bringing footage, sound, and pacing together so the whole piece feels connected.",
+      },
+      {
+        number: "05",
+
+        title: "Social Media Content",
+
+        description:
+          "Planning and making content for social channels, from visuals to captions.",
       },
     ],
   },

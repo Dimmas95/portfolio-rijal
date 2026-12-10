@@ -100,7 +100,7 @@ export default function ProjectsContent() {
             className="
               text-right
               text-xs
-              text-white/40
+              text-white/55
 
               sm:text-sm
             "
@@ -115,6 +115,7 @@ export default function ProjectsContent() {
         {/* TITLE TOP */}
         <div className="overflow-hidden">
           <motion.h1
+            aria-label={projectsPageContent.accessibleTitle}
             initial={{
               y: "110%",
             }}
@@ -157,7 +158,7 @@ export default function ProjectsContent() {
 
         {/* TITLE BOTTOM */}
         <div className="overflow-hidden">
-          <motion.h1
+          <motion.div aria-hidden="true"
             initial={{
               y: "110%",
             }}
@@ -194,7 +195,7 @@ export default function ProjectsContent() {
             {
               projectsPageContent.titleBottom
             }
-          </motion.h1>
+          </motion.div>
         </div>
       </section>
 
@@ -245,7 +246,7 @@ export default function ProjectsContent() {
             text-xs
             uppercase
             tracking-[0.18em]
-            text-white/35
+            text-white/55
           "
         >
           {
@@ -407,7 +408,7 @@ export default function ProjectsContent() {
             text-xs
             uppercase
             tracking-[0.18em]
-            text-white/35
+            text-white/55
           "
         >
           {
@@ -482,7 +483,7 @@ export default function ProjectsContent() {
               className="
                 shrink-0
                 text-2xl
-                text-white/40
+                text-white/55
 
                 sm:text-3xl
               "
@@ -497,7 +498,7 @@ export default function ProjectsContent() {
             className="
               mt-3
               text-xs
-              text-white/35
+              text-white/55
             "
           >
             {
@@ -522,7 +523,7 @@ export default function ProjectsContent() {
           px-5
           py-7
           text-xs
-          text-white/35
+          text-white/55
 
           sm:px-6
 
@@ -742,42 +743,31 @@ if (!layoutClass) {
             bg-neutral-900
           "
         >
-          <Image
-            src={
-              project.thumbnail
-            }
-            alt={
-              project.title
-            }
-            fill
-
-            // ==============================================
-            // PROJECT PERTAMA DIPRIORITASKAN
-            //
-            // LOGIC - JANGAN DIUBAH
-            // ==============================================
-            priority={
-              index === 0
-            }
-
-            // ==============================================
-            // PENTING:
-            //
-            // Jangan ubah string sizes menjadi multiline.
-            // Pernah menyebabkan SyntaxError preload
-            // pada Next.js/Turbopack.
-            // ==============================================
-            sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 70vw"
-
-            className="
-              object-cover
-              transition-transform
-              duration-700
-              ease-[cubic-bezier(0.22,1,0.36,1)]
-
-              group-hover:scale-[1.04]
-            "
-          />
+          {project.mediaType === "photo" && project.photos?.length ? (
+            <div className="absolute inset-0 grid grid-cols-2 grid-rows-2 gap-1">
+              {project.photos.slice(0, 4).map((photo) => (
+                <div key={photo.src} className="relative overflow-hidden">
+                  <Image
+                    src={photo.src}
+                    alt=""
+                    fill
+                    sizes="(max-width: 767px) 50vw, (max-width: 1023px) 25vw, 35vw"
+                    style={{ objectPosition: photo.position ?? "center" }}
+                    className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                  />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <Image
+              src={project.thumbnail}
+              alt={project.title}
+              fill
+              priority={index === 0}
+              sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 70vw"
+              className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+            />
+          )}
 
 
           {/* IMAGE OVERLAY */}
@@ -794,6 +784,17 @@ if (!layoutClass) {
               group-hover:bg-black/10
             "
           />
+
+          <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/40 px-3 py-1.5 text-[10px] uppercase tracking-[0.14em] text-white backdrop-blur-sm sm:bottom-5 sm:left-5">
+            {project.mediaType === "video" ? (
+              <svg aria-hidden="true" viewBox="0 0 12 12" className="size-3 fill-current">
+                <path d="M3 2.2v7.6L9.4 6 3 2.2Z" />
+              </svg>
+            ) : null}
+            {project.mediaType === "video"
+              ? "Tonton video"
+              : `Lihat ${project.photos?.length ?? 1} foto`}
+          </span>
         </div>
 
 
@@ -817,7 +818,7 @@ if (!layoutClass) {
               className="
                 mb-2
                 text-xs
-                text-white/30
+                text-white/55
               "
             >
               {
@@ -853,7 +854,7 @@ if (!layoutClass) {
               className="
                 mt-2
                 text-xs
-                text-white/40
+                text-white/55
 
                 sm:text-sm
               "
@@ -866,19 +867,17 @@ if (!layoutClass) {
 
 
           {/* YEAR */}
-          <span
+          {project.year ? <span
             className="
               pt-1
               text-xs
-              text-white/35
+              text-white/55
 
               sm:text-sm
             "
           >
-            {
-              project.year
-            }
-          </span>
+            {project.year}
+          </span> : null}
         </div>
       </TransitionLink>
     </motion.article>
