@@ -781,11 +781,11 @@ app/sitemap.ts
 
 ## 14. Deployment Plan
 
-Website aktif di `https://rjlftkhrzq.pages.dev/` melalui Cloudflare Pages static export. Build dan pratinjau lokal sudah diuji. Proyek Pages `rjlftkhrzq` terhubung ke repository GitHub `Dimmas95/portfolio-rijal`; deploy produksi pertama berasal dari commit `431b1e3` pada branch `main`.
+Website aktif di `https://rijalfatkhuroziq.com/` dan `https://www.rijalfatkhuroziq.com/` melalui Cloudflare Pages static export. Alamat `https://rjlftkhrzq.pages.dev/` tetap tersedia. Build dan pratinjau lokal sudah diuji. Proyek Pages `rjlftkhrzq` terhubung ke repository GitHub `Dimmas95/portfolio-rijal`; deploy produksi pertama berasal dari commit `431b1e3` pada branch `main`.
 
 `next.config.ts` memakai `output: "export"` dan `images.unoptimized` untuk Pages. `npm run build` menghasilkan `out/`; `npm run preview` menjalankan `wrangler pages dev out`. `public/_headers` memberi tipe PNG untuk `/icon`, `/opengraph-image`, dan `/twitter-image`.
 
-Pengaturan Pages: nama proyek `rjlftkhrzq`, branch `main`, build command `npm run build`, output directory `out`, dan build variable `NEXT_PUBLIC_SITE_URL=https://rjlftkhrzq.pages.dev`. Jika nanti domain `.com` tersedia, ubah variable tersebut dan deploy ulang.
+Pengaturan Pages: nama proyek `rjlftkhrzq`, branch `main`, build command `npm run build`, output directory `out`, dan build variable produksi `NEXT_PUBLIC_SITE_URL=https://rijalfatkhuroziq.com`. Preview tetap memakai `https://rjlftkhrzq.pages.dev`. Domain utama dan `www` sudah aktif di Pages; canonical memakai domain tanpa `www`.
 
 Periksa hasil build dan deployment di Cloudflare setelah setiap perubahan penting.
 

@@ -45,7 +45,7 @@ Judul empat video saat ini disusun dari nama aset Cloudinary. Tahun, peran, dan 
 
 ## Cloudflare Pages
 
-Website aktif di https://rjlftkhrzq.pages.dev/. Build memakai static export Next.js. Proyek Pages terhubung ke repository GitHub `Dimmas95/portfolio-rijal` dengan pengaturan:
+Website aktif di https://rijalfatkhuroziq.com/ dan https://www.rijalfatkhuroziq.com/. Alamat `https://rjlftkhrzq.pages.dev/` tetap tersedia. Build memakai static export Next.js. Proyek Pages terhubung ke repository GitHub `Dimmas95/portfolio-rijal` dengan pengaturan:
 
 | Pengaturan | Nilai |
 | --- | --- |
@@ -53,8 +53,9 @@ Website aktif di https://rjlftkhrzq.pages.dev/. Build memakai static export Next
 | Branch produksi | `main` |
 | Build command | `npm run build` |
 | Build output directory | `out` |
-| Build environment variable | `NEXT_PUBLIC_SITE_URL=https://rjlftkhrzq.pages.dev` |
+| Build environment variable (production) | `NEXT_PUBLIC_SITE_URL=https://rijalfatkhuroziq.com` |
+| Build environment variable (preview) | `NEXT_PUBLIC_SITE_URL=https://rjlftkhrzq.pages.dev` |
 
-`NEXT_PUBLIC_SITE_URL` harus tersedia **saat build** agar canonical URL, Open Graph, robots, dan sitemap tidak menunjuk ke localhost. Jika nanti memakai domain `.com`, ubah variabel ini ke domain tersebut dan deploy ulang. `public/_headers` memberi tipe PNG yang benar pada gambar metadata hasil static export.
+`NEXT_PUBLIC_SITE_URL` harus tersedia **saat build** agar canonical URL, Open Graph, robots, dan sitemap menunjuk ke domain resmi. Domain utama dan `www` sudah terhubung ke Cloudflare Pages; canonical memakai alamat tanpa `www`. `public/_headers` memberi tipe PNG yang benar pada gambar metadata hasil static export.
 
 Konfigurasi lokal sudah diuji lewat `npm run preview`. Deploy produksi pertama dibuat dari folder `out/` pada branch `main` (commit `431b1e3`).
